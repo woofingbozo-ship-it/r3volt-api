@@ -1,0 +1,29 @@
+{
+  "R3VOLT-WOOF-350206616B9F63EA": {
+    "product": "woofer",
+    "duration": "1week",
+    "createdAt": 1778786237477,
+    "expiresAt": 1779391037477,
+    "userId": "1363979726418608148",
+    "username": "azkdino0",
+    "hwid": "65724558"
+  },
+  "R3VOLT-WOOF-E5DA60BB9201D72C": {
+    "product": "woofer",
+    "duration": "1day",
+    "createdAt": 1778788096652,
+    "expiresAt": 1778874496652,
+    "userId": "1363979726418608148",
+    "username": "azkdino0",
+    "hwid": "2BA57029"
+  },
+  "R3VOLT-WOOF-D018BCF891EECB69": {
+    "product": "woofer",
+    "duration": "1day",
+    "createdAt": 1778788096655,
+    "expiresAt": 1778874496655,
+    "userId": "1363979726418608148",
+    "username": "azkdino0",
+    "hwid": null
+  }
+}
