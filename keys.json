@@ -25,5 +25,23 @@
     "userId": "1363979726418608148",
     "username": "azkdino0",
     "hwid": null
+  },
+  "R3VOLT-WOOF-3ECFAAFBA6836AFE": {
+    "product": "woofer",
+    "duration": "1day",
+    "createdAt": 1778797667978,
+    "expiresAt": 1778884067978,
+    "userId": "1363979726418608148",
+    "username": "azkdino0",
+    "hwid": null
+  },
+  "R3VOLT-WOOF-7B0D9BBF8752B641": {
+    "product": "woofer",
+    "duration": "1week",
+    "createdAt": 1778797760233,
+    "expiresAt": 1779402560233,
+    "userId": "1363979726418608148",
+    "username": "azkdino0",
+    "hwid": null
   }
 }
