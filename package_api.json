@@ -1,0 +1,13 @@
+{
+  "name": "r3volt-api",
+  "version": "1.0.0",
+  "description": "R3VOLT Key API",
+  "main": "api.js",
+  "scripts": {
+    "start": "node api.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^4.18.2"
+  }
+}
