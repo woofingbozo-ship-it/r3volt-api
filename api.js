@@ -91,6 +91,7 @@ app.post('/keys/verify', async (req, res) => {
   const keys = await loadKeys();
   const entry = keys[key];
   if (!entry) return res.json({ valid: false, reason: 'Invalid key' });
+  if (entry.frozen) return res.json({ valid: false, reason: 'Key frozen' });
   if (entry.expiresAt && Date.now() > entry.expiresAt) return res.json({ valid: false, reason: 'Key expired' });
   if (!entry.hwid) {
     entry.hwid = hwid;
@@ -168,3 +169,22 @@ app.post('/keys/revoke', async (req, res) => {
 
 const PORT = process.env.PORT || process.env.API_PORT || 3000;
 app.listen(PORT, () => console.log(`🔑 R3VOLT Key API running on port ${PORT}`));
+
+// ── Route : lister toutes les clés (pour bot) ──────────────────────────────
+app.post('/keys/list-all', async (req, res) => {
+  const { secret } = req.body;
+  if (secret !== API_SECRET) return res.status(403).json({ error: 'Forbidden' });
+  res.json({ keys: await loadKeys() });
+});
+
+// ── Route : geler une clé ─────────────────────────────────────────────────
+app.post('/keys/freeze', async (req, res) => {
+  const { secret, key } = req.body;
+  if (secret !== API_SECRET) return res.status(403).json({ error: 'Forbidden' });
+  const keys = await loadKeys();
+  if (!keys[key]) return res.status(404).json({ success: false });
+  keys[key].frozen = true;
+  await saveKeys(keys);
+  console.log(`[KEY FROZEN] ${key}`);
+  res.json({ success: true });
+});
